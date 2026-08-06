@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive hypothesis tree for wood defects around knots">
+  <title>Hypothesis Tree · Wood Knots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand-mark">H</span>
+      <span>LAB / 01</span>
+    </a>
+    <div class="topbar-meta">
+      <span>Vacuum heat treatment</span>
+      <span class="live-dot">Research</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow">Cause map · version 1.0</div>
+      <h1>Why does the knot zone<br><em>behave differently?</em></h1>
+      <p class="hero-lead">An interactive tree of potential causes behind bubbling, liquid release, localized darkening, and dimensional changes during vacuum heat treatment.</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#tree">Explore the tree <span>↓</span></a>
+        <div class="hero-stats">
+          <div><strong>7</strong><span>branches</span></div>
+          <div><strong>14</strong><span>hypotheses</span></div>
+          <div><strong>1</strong><span>working model</span></div>
+        </div>
+      </div>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="knot"><span></span></div>
+      </div>
+    </section>
+
+    <section class="observation-band">
+      <span class="band-label">Observed sequence</span>
+      <div class="sequence">
+        <span><b>01</b> Condensation</span><i>→</i>
+        <span><b>02</b> Substance release</span><i>→</i>
+        <span><b>03</b> Bubbling</span><i>→</i>
+        <span><b>04</b> Dark halo</span>
+      </div>
+    </section>
+
+    <section class="tree-section" id="tree">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Hypothesis tree</div>
+          <h2>Seven paths<br>to the root cause</h2>
+        </div>
+        <div class="tree-tools">
+          <div class="filter" role="group" aria-label="Hypothesis filter">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="high">High priority</button>
+            <button data-filter="measure">Need measurement</button>
+          </div>
+          <p>Select a branch, then a hypothesis. Its mechanism and test plan will appear on the right.</p>
+        </div>
+      </div>
+
+      <div class="tree-layout">
+        <div class="tree-canvas" id="treeCanvas">
+          <div class="root-node">
+            <span>Target problem</span>
+            <strong>Defects around wood knots</strong>
+            <small>bubbling · liquid · darkening · cracks</small>
+          </div>
+          <div class="trunk" aria-hidden="true"></div>
+          <div class="branches" id="branches"></div>
+        </div>
+        <aside class="detail-panel" id="detailPanel" aria-live="polite">
+          <button class="close-detail" id="closeDetail" aria-label="Close">×</button>
+          <div class="detail-empty">
+            <span class="detail-index">H?</span>
+            <h3>Select a hypothesis</h3>
+            <p>The causal mechanism, supporting observations, and validation experiment will appear here.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="experiments-section" id="experiments">
+      <div class="section-head compact">
+        <div><div class="eyebrow">Experimental evidence</div><h2>Four profiles,<br>one evolving picture</h2></div>
+        <p>Recorded chamber temperature (PV), vacuum gauge reading, moisture-content reading (MC), elapsed time, and visible events. No unrecorded intervals were interpolated.</p>
+      </div>
+      <div class="measurement-note">
+        <div><b>PV</b><span>Chamber sensor—not internal wood temperature</span></div>
+        <div><b>Vacuum</b><span>−0.065 to −0.070 MPa gauge ≈ 300–360 mbar absolute</span></div>
+        <div><b>MC</b><span>Moisture-meter reading—not gravimetric water mass</span></div>
+      </div>
+      <div class="experiment-tabs" role="tablist" aria-label="Conducted experiments">
+        <button class="active" data-experiment="baseline">01 · Baseline</button>
+        <button data-experiment="clearwood">02 · Clear wood</button>
+        <button data-experiment="knots">03 · With knots</button>
+        <button data-experiment="gentle">04 · Gentle + 210°C</button>
+      </div>
+      <div class="experiment-view" id="experimentView"></div>
+      <div class="experiment-comparison">
+        <article><span>Moisture reduction</span><strong>13.5 → 10.2%</strong><small>−3.3 percentage points / ≈24.4% relative</small></article>
+        <article><span>Gentle-stage duration</span><strong>6 h 39 min</strong><small>17.4 → 78.4°C chamber PV</small></article>
+        <article><span>Final high-temp dwell</span><strong>3 h 36 min</strong><small>approximately 210°C chamber PV</small></article>
+        <article class="result"><span>Observed outcome</span><strong>Calmer, not eliminated</strong><small>Less foaming; liquid release and dark halo remained</small></article>
+      </div>
+    </section>
+
+    <section class="model-section" id="model">
+      <div class="model-copy">
+        <div class="eyebrow light">Primary working model</div>
+        <h2>Not a single cause,<br>but a chain reaction</h2>
+        <p>The strongest explanation combines localized moisture, resin, fiber anatomy, and thermal exposure. Vacuum depth and heating rate act as amplifiers.</p>
+      </div>
+      <div class="model-flow" id="modelFlow">
+        <div class="flow-card"><b>01</b><span>Local moisture<br>+ resin</span></div>
+        <div class="flow-link"><span>heating<br>under vacuum</span></div>
+        <div class="flow-card"><b>02</b><span>Steam creates<br>a gas flow</span></div>
+        <div class="flow-link"><span>carries the<br>substance</span></div>
+        <div class="flow-card"><b>03</b><span>Resin travels<br>along fibers</span></div>
+        <div class="flow-link"><span>190–210°C</span></div>
+        <div class="flow-card accent"><b>04</b><span>The zone darkens<br>chemically</span></div>
+      </div>
+      <div class="amplifiers"><span>Process amplifiers</span><b>Fast heating</b><b>Deep vacuum</b><b>Long dwell time</b></div>
+    </section>
+
+    <section class="priority-section">
+      <div class="section-head compact">
+        <div><div class="eyebrow">Research priority</div><h2>What to test first</h2></div>
+        <p>The ranking is based on current observations. It is not a final verdict, but a proposed order for the next experiments.</p>
+      </div>
+      <div class="priority-list">
+        <article class="priority-row top"><span class="rank">01</span><div><h3>Local moisture × resin</h3><p>Measure MC near the knot and collect the released substance.</p></div><span class="level">Most likely</span></article>
+        <article class="priority-row"><span class="rank">02</span><div><h3>Extractive migration</h3><p>Examine halo depth and the effect of resin removal.</p></div><span class="level">Most likely</span></article>
+        <article class="priority-row"><span class="rank">03</span><div><h3>Anatomical heterogeneity</h3><p>Compare the halo with fiber direction in a cross-section.</p></div><span class="level">Most likely</span></article>
+        <article class="priority-row"><span class="rank">04</span><div><h3>Rapid transition to high temperature</h3><p>Compare rapid and stepwise heating profiles.</p></div><span class="level medium">High priority</span></article>
+        <article class="priority-row"><span class="rank">05–06</span><div><h3>Temperature and vacuum</h3><p>Requires local thermocouples and continuous pressure logging.</p></div><span class="level measure">Not measured</span></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Hypothesis tree · 2026</span><a href="#top">Back to top ↑</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
