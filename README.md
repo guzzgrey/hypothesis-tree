@@ -14,6 +14,8 @@ The visualization includes:
 
 [Open the published hypothesis tree](https://hypothesistree.vercel.app)
 
+Production is automatically redeployed by Vercel after every push to the `main` branch.
+
 ## Run locally
 
 Open `index.html` in a browser. The project is implemented in plain HTML, CSS, and JavaScript with no build step.
