@@ -25,3 +25,16 @@ Open `index.html` in a browser. The project is implemented in plain HTML, CSS, a
 - **PV** is chamber-sensor temperature, not internal wood temperature.
 - **Vacuum** readings of −0.065 to −0.070 MPa gauge correspond approximately to 300–360 mbar absolute.
 - **MC** values are moisture-meter readings, not gravimetric water-mass measurements.
+
+## Ownership and permitted use
+
+Copyright © 2026 Ivan Diabin. All rights reserved.
+
+The source code, visual design, written analysis, translations, data organization,
+and experimental presentation in this repository may not be copied, modified,
+distributed, or reused without prior written permission. See [LICENSE](LICENSE)
+for the complete notice.
+
+The experimental reports, observations, photographs, measurements, and research
+data supplied for this project remain the property of their respective owner or
+owners. Third-party fonts, services, and tools remain subject to their own terms.
