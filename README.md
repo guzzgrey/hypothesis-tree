@@ -5,9 +5,10 @@ An interactive hypothesis tree exploring bubbling, resin release, localized dark
 The visualization includes:
 
 - seven causal branches and fourteen testable hypotheses;
+- an evidence-weighted visual tree where branch thickness represents current support;
 - experimental evidence and confidence status for every hypothesis;
 - temperature, vacuum, moisture-content, and elapsed-time data;
-- four interactive experiment profiles;
+- five interactive experiment profiles, including the staged 188°C test;
 - a prioritized validation plan and a consolidated working model.
 
 ## Live visualization
@@ -25,6 +26,7 @@ Open `index.html` in a browser. The project is implemented in plain HTML, CSS, a
 - **PV** is chamber-sensor temperature, not internal wood temperature.
 - **Vacuum** readings of −0.065 to −0.070 MPa gauge correspond approximately to 300–360 mbar absolute.
 - **MC** values are moisture-meter readings, not gravimetric water-mass measurements.
+- **Branch thickness** is a four-level editorial evidence scale (unmeasured, plausible, supported, strong), not a statistical probability.
 
 ## Ownership and permitted use
 
