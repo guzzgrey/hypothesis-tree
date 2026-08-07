@@ -4,7 +4,7 @@ An interactive hypothesis tree exploring bubbling, resin release, localized dark
 
 The visualization includes:
 
-- seven causal branches and fourteen testable hypotheses;
+- seven causal branches and fifteen testable hypotheses;
 - an evidence-weighted visual tree where branch thickness represents current support;
 - experimental evidence and confidence status for every hypothesis;
 - temperature, vacuum, moisture-content, and elapsed-time data;
