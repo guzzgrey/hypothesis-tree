@@ -69,6 +69,19 @@ const experiments = {
   quantitative:{title:'Experiment 07 · quantitative checkpoint run',metrics:[['Status','In progress'],['Start','11 Aug · 10:54'],['Samples','3 knot + 1 clear'],['Start conditions','PV 17.9°C · SV 79.8°C · ≈−0.06 MPa']],points:[['CP0','Ambient','Mass, thickness, MC, and photos recorded'],['CP1','79.8°C','Drying reference · results pending'],['CP2','160°C × 4 h','Transition region · pending'],['CP3','188°C × 4 h','Common endpoint; Sample 1 terminal'],['CP4','197°C × 2 h','Sample 2 terminal'],['CP5','210°C × ≥2 h','Sample 3 terminal'],['CP6','Optional 210°C','Clear-control endurance point']],conclusion:'The CP0 baseline already repeats the apparent-MC pattern: all three knot-bearing samples read higher at the knot by +2.3, +3.3, and +4.2 percentage points, compared with only 0.2-point positional spread in the clear control. Later checkpoint results are not yet available and must be entered only from this run.'}
 };
 
+const defaultExperimentComparison=`
+  <article><span>Verified final MC · clear wood</span><strong>6.4%</strong><small>One matched clear-wood measurement after the cycle</small></article>
+  <article><span>Verified final MC · knot zone</span><strong>9.6%</strong><small>The knot was 3.2 percentage points / 50% higher</small></article>
+  <article><span>Aug 11 hold completed</span><strong>6 h 18 min at 188°C</strong><small>No separate valid post-hold MC pair was recorded; visual contrast remained</small></article>
+  <article class="result"><span>Supported inference</span><strong>Persistent local gradient</strong><small>Knot-zone MC remained substantially higher than clear wood</small></article>`;
+
+const quantitativeSamples=[
+  {id:'S1',structure:'Two prominent knot zones',mass:'143.22 g',thickness:'19.05 mm',clear:'15.0%',knot:'17.3%',delta:'+2.3 pp',terminal:'CP3 · 188°C × 4 h'},
+  {id:'S2',structure:'One main knot · pre-existing crack',mass:'113.29 g',thickness:'18.94 mm',clear:'11.8%',knot:'15.1%',delta:'+3.3 pp',terminal:'CP4 · 197°C × 2 h'},
+  {id:'S3',structure:'Knot-bearing · defect-rich',mass:'120.74 g',thickness:'18.94 mm',clear:'11.6%',knot:'15.8%',delta:'+4.2 pp',terminal:'CP5 · 210°C × ≥2 h'},
+  {id:'S4',structure:'Clear-wood control · no knots',mass:'104.22 g',thickness:'19.97 mm',clear:'13.2 / 13.4%',knot:'N/A',delta:'0.2 pp spread',terminal:'CP6 · optional 210°C extension',control:true}
+];
+
 function renderBranches(filter='all'){
   branches.innerHTML='';
   data.filter(b=>filter==='all'||b.tags.includes(filter)).forEach((branch,index)=>{
@@ -123,6 +136,13 @@ new ResizeObserver(()=>requestAnimationFrame(drawTreeLinks)).observe(treeCanvas)
 
 function renderExperiment(key){
   const e=experiments[key];
+  const comparison=document.querySelector('#experimentComparison');
+  if(key==='quantitative'){
+    document.querySelector('#experimentView').innerHTML=`<div class="experiment-header quantitative-header"><h3>${e.title}</h3>${e.metrics.map(m=>`<div class="metric"><span>${m[0]}</span><strong>${m[1]}</strong></div>`).join('')}</div><div class="sample-matrix-title"><b>CP0 · independent specimen register</b><span>Each column is a different physical specimen. Values must be tracked separately through its terminal checkpoint.</span></div><div class="sample-matrix">${quantitativeSamples.map(s=>`<article class="sample-card${s.control?' control':''}"><div class="sample-card-head"><b>${s.id}</b><span>${s.control?'CONTROL':'KNOT-BEARING'}</span></div><h4>${s.structure}</h4><dl><div><dt>Initial mass</dt><dd>${s.mass}</dd></div><div><dt>Thickness</dt><dd>${s.thickness}</dd></div><div><dt>Clear MC</dt><dd>${s.clear}</dd></div><div><dt>Knot MC</dt><dd>${s.knot}</dd></div><div class="delta"><dt>Local difference</dt><dd>${s.delta}</dd></div></dl><footer><span>Terminal dose</span><strong>${s.terminal}</strong></footer></article>`).join('')}</div><div class="sample-route"><b>Shared history</b><span>CP0 ambient</span><i>→</i><span>CP1 · 79.8°C</span><i>→</i><span>CP2 · 160°C × 4 h</span><i>→</i><span>CP3 · 188°C × 4 h</span><strong>Then specimens terminate sequentially at CP3–CP6</strong></div><div class="experiment-conclusion"><b>Current result</b><p>${e.conclusion}</p></div>`;
+    comparison.innerHTML=quantitativeSamples.map(s=>`<article class="${s.control?'result':''}"><span>${s.id} · ${s.control?'clear control':'knot-bearing'}</span><strong>${s.mass} · ${s.thickness}</strong><small>${s.control?`MC ${s.clear}; ${s.delta}`:`MC clear ${s.clear} · knot ${s.knot} · Δ ${s.delta}`}</small></article>`).join('');
+    return;
+  }
+  comparison.innerHTML=defaultExperimentComparison;
   document.querySelector('#experimentView').innerHTML=`<div class="experiment-header"><h3>${e.title}</h3>${e.metrics.map(m=>`<div class="metric"><span>${m[0]}</span><strong>${m[1]}</strong></div>`).join('')}</div><div class="timeline-chart">${e.points.map(p=>`<div class="timeline-point"><b>${p[0]}</b><strong>${p[1]}</strong><span>${p[2]}</span></div>`).join('')}</div><div class="experiment-conclusion"><b>What it shows</b><p>${e.conclusion}</p></div>`;
 }
 document.querySelectorAll('.experiment-tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.experiment-tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderExperiment(btn.dataset.experiment)}));
