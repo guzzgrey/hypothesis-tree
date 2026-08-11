@@ -25,15 +25,15 @@
 
   <main id="top">
     <section class="hero">
-      <div class="eyebrow">Cause map · version 1.2 · updated 7 Aug 2026</div>
+      <div class="eyebrow">Cause map · version 1.3 · updated 11 Aug 2026</div>
       <h1>Why does the knot zone<br><em>behave differently?</em></h1>
       <p class="hero-lead">An interactive tree of potential causes behind bubbling, liquid release, localized darkening, and dimensional changes during vacuum heat treatment.</p>
       <div class="hero-actions">
         <a class="primary-btn" href="#tree">Explore the tree <span>↓</span></a>
         <div class="hero-stats">
-          <div><strong>7</strong><span>branches</span></div>
-          <div><strong>15</strong><span>hypotheses</span></div>
-          <div><strong>1</strong><span>working model</span></div>
+          <div><strong>8</strong><span>branches</span></div>
+          <div><strong>17</strong><span>hypotheses</span></div>
+          <div><strong>2</strong><span>working models</span></div>
         </div>
       </div>
       <div class="hero-orbit" aria-hidden="true">
@@ -56,7 +56,7 @@
       <div class="section-head">
         <div>
           <div class="eyebrow">Hypothesis tree</div>
-          <h2>Seven paths<br>to the root cause</h2>
+          <h2>Eight paths<br>to the root cause</h2>
         </div>
         <div class="tree-tools">
           <div class="filter" role="group" aria-label="Hypothesis filter">
@@ -143,17 +143,55 @@
       <div class="amplifiers"><span>Factors still to isolate</span><b>Heating rate</b><b>Vacuum depth</b><b>Dwell time</b><b>Specimen position</b><b>Oven technical condition</b></div>
     </section>
 
-    <section class="priority-section">
+    <section class="kevin-section" id="kevin-hypothesis">
       <div class="section-head compact">
-        <div><div class="eyebrow">Research priority</div><h2>What to test first</h2></div>
-        <p>The ranking is based on current observations. It is not a final verdict, but a proposed order for the next experiments.</p>
+        <div><div class="eyebrow">Kevin's hypothesis · sensor / recipe bias</div><h2>Clear-zone MC may not represent the knot zone</h2></div>
+        <p>The current process sensors measure MC in clear wood. The knot zone can follow a different local moisture trajectory, so a recipe transition based on the clear-zone value may occur before the knot-bearing region is adequately stabilized.</p>
+      </div>
+      <div class="sensor-chain">
+        <article><b>01 · Sensor input</b><strong>Clear wood reaches the MC threshold</strong><small>Observed pre-hold reading: 6.4%</small></article>
+        <i>→</i>
+        <article><b>02 · Hidden gradient</b><strong>Knot-zone MC can still differ</strong><small>Pre-hold knot reading: 9.6% (+3.2 pp)</small></article>
+        <i>→</i>
+        <article><b>03 · Recipe decision</b><strong>Thermal stage may begin from a non-representative signal</strong><small>The sensor-to-control causal link is not yet isolated</small></article>
+        <i>→</i>
+        <article><b>04 · Local response</b><strong>Vapour/resin release, halo, and local stress may intensify</strong><small>Observed locally; mechanism remains under test</small></article>
+      </div>
+      <div class="kevin-caveat"><b>Important correction from the August 11 test</b><p>After 6 h 18 min at 188°C, clear wood read 8.4% and the knot 6.3%. The reversal means the knot is not proven to be universally slower-drying and a fixed +3.2-point correction must not be used. What is supported is spatial MC heterogeneity and the risk of controlling the recipe from one local sensor value.</p></div>
+    </section>
+
+    <section class="priority-section status-section">
+      <div class="section-head compact">
+        <div><div class="eyebrow">DOCX consolidated status</div><h2>Updated findings H1–H9</h2></div>
+        <p>This summary separates directly observed effects from proposed mechanisms and incorporates both MC comparisons from the same board.</p>
       </div>
       <div class="priority-list">
-        <article class="priority-row top"><span class="rank">01</span><div><h3>Isolate the directional oven effect</h3><p>Every recorded test darkened more strongly from one side. Repeat a fixed recipe with 180° rotation and changed rack position, then map left/right and front/back temperatures.</p></div><span class="level medium">Effect confirmed</span></article>
-        <article class="priority-row"><span class="rank">02</span><div><h3>Extractive migration</h3><p>Examine halo depth, composition, and the effect of resin removal.</p></div><span class="level">Plausible</span></article>
-        <article class="priority-row"><span class="rank">03</span><div><h3>Anatomical transport pathway</h3><p>Compare release and halo direction with fibers in a cross-section.</p></div><span class="level">Plausible</span></article>
-        <article class="priority-row"><span class="rank">04</span><div><h3>Confirm the local MC gradient</h3><p>Repeat several marked readings in knot and clear-wood zones, then verify gravimetrically.</p></div><span class="level">Mixed readings</span></article>
-        <article class="priority-row"><span class="rank">05–06</span><div><h3>Technical and process diagnostics</h3><p>Check heaters, sensors, seals, rack contact, and vacuum stability; use spatial thermocouples and continuous pressure logging.</p></div><span class="level measure">Cause open</span></article>
+        <article class="priority-row"><span class="rank">H1</span><div><h3>Average MC is the only driver of bubbling and halo formation</h3><p>Knot effects persisted after overall MC reduction.</p></div><span class="level">Rejected</span></article>
+        <article class="priority-row"><span class="rank">H2</span><div><h3>Low-temperature stabilization reduces violent bubbling</h3><p>The 70–78°C hold made release gentler but did not eliminate resin movement.</p></div><span class="level">Partial support</span></article>
+        <article class="priority-row"><span class="rank">H3</span><div><h3>Bubbles are only water vapour</h3><p>Bubbles were visible inside resinous liquid; composition was not chemically measured.</p></div><span class="level">Not supported</span></article>
+        <article class="priority-row"><span class="rank">H4</span><div><h3>Resin and extractives contribute to local darkening</h3><p>Release and dark halos repeatedly occurred in the same zones; causality remains unisolated.</p></div><span class="level">Correlation</span></article>
+        <article class="priority-row"><span class="rank">H5</span><div><h3>Fast heating increases local process aggressiveness</h3><p>Stepped heating was visibly gentler than the faster profiles.</p></div><span class="level">Partial support</span></article>
+        <article class="priority-row"><span class="rank">H6</span><div><h3>Knot and clear wood can remain different at high temperature</h3><p>The local MC difference was observed twice, but its direction reversed during the hold.</p></div><span class="level medium">Supported</span></article>
+        <article class="priority-row"><span class="rank">H7</span><div><h3>Knots follow a fixed slower- or faster-drying trajectory</h3><p>Pre-hold and post-hold readings point in opposite directions.</p></div><span class="level">Not supported</span></article>
+        <article class="priority-row"><span class="rank">H8</span><div><h3>Knot visual response precedes bulk-board colour development</h3><p>Observed repeatedly and in the split-sample comparisons.</p></div><span class="level medium">Supported</span></article>
+        <article class="priority-row top"><span class="rank">H9</span><div><h3>The tested oven/process produces directional non-uniformity</h3><p>Every recorded test darkened more strongly from one side; position, thermal field, and technical faults remain competing causes.</p></div><span class="level medium">Effect confirmed</span></article>
+      </div>
+    </section>
+
+    <section class="priority-section">
+      <div class="section-head compact">
+        <div><div class="eyebrow">DOCX validation program</div><h2>Controlled tests K1–K8</h2></div>
+        <p>The sequence tests sensor representativeness, recipe transitions, knot variability, thermal load, oven position, and possible technical faults.</p>
+      </div>
+      <div class="priority-list">
+        <article class="priority-row top"><span class="rank">K1</span><div><h3>Post-MC stabilization hold</h3><p>At the same vacuum and final temperature, test whether an added hold reduces the clear-versus-knot MC spread before the thermo ramp.</p></div><span class="level">Sensor logic</span></article>
+        <article class="priority-row"><span class="rank">K2</span><div><h3>Fast ramp versus stepped ramp</h3><p>At the same MC target, determine whether a softer transition reduces knot halo and resin defects.</p></div><span class="level">Recipe</span></article>
+        <article class="priority-row"><span class="rank">K3</span><div><h3>Repeated mapped MC</h3><p>Measure several marked clear-wood and knot-zone points throughout the cycle and verify selected points gravimetrically.</p></div><span class="level measure">Measurement</span></article>
+        <article class="priority-row"><span class="rank">K4</span><div><h3>Multiple knot sizes and types</h3><p>Determine whether local MC behavior depends on knot diameter and type.</p></div><span class="level">Material</span></article>
+        <article class="priority-row"><span class="rank">K5</span><div><h3>Orientation and rack-position test</h3><p>Repeat a fixed recipe, rotate the sample 180°, and change its position to see whether the gradient follows the oven or the wood.</p></div><span class="level medium">Top priority</span></article>
+        <article class="priority-row"><span class="rank">K6</span><div><h3>Matched 190 / 200 / 210°C holds</h3><p>Identify the thermal load at which knot-to-clear-wood colour divergence becomes critical.</p></div><span class="level">Thermal load</span></article>
+        <article class="priority-row"><span class="rank">K7</span><div><h3>Spatial temperature map</h3><p>Measure left/right, front/back, surface/core, knot, and clear-wood temperatures with calibrated thermocouples.</p></div><span class="level medium">Top priority</span></article>
+        <article class="priority-row"><span class="rank">K8</span><div><h3>Technical repeatability audit</h3><p>Repeat identical cycles and inspect heaters, sensors, vacuum stability, seals, controls, and rack contact.</p></div><span class="level measure">Cause isolation</span></article>
       </div>
     </section>
   </main>
