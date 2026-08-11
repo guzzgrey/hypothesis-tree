@@ -100,7 +100,7 @@
 
     <section class="experiments-section" id="experiments">
       <div class="section-head compact">
-        <div><div class="eyebrow">Experimental evidence</div><h2>Six profiles,<br>one evolving picture</h2></div>
+        <div><div class="eyebrow">Experimental evidence</div><h2>Seven profiles,<br>one evolving picture</h2></div>
         <p>Recorded chamber temperature (PV), vacuum gauge reading, moisture-content reading (MC), elapsed time, and visible events. No unrecorded intervals were interpolated.</p>
       </div>
       <div class="measurement-note">
@@ -115,6 +115,7 @@
         <button data-experiment="gentle">04 · Gentle + 210°C</button>
         <button data-experiment="staged188">05 · Staged + 188°C</button>
         <button data-experiment="extended188">06 · Aug 11 extended hold</button>
+        <button data-experiment="quantitative">07 · Quantitative checkpoints</button>
       </div>
       <div class="experiment-view" id="experimentView"></div>
       <div class="experiment-comparison">
@@ -122,6 +123,44 @@
         <article><span>Verified final MC · knot zone</span><strong>9.6%</strong><small>The knot was 3.2 percentage points / 50% higher</small></article>
         <article><span>Aug 11 hold completed</span><strong>6 h 18 min at 188°C</strong><small>No separate valid post-hold MC pair was recorded; visual contrast remained</small></article>
         <article class="result"><span>Supported inference</span><strong>Persistent local gradient</strong><small>Knot-zone MC remained substantially higher than clear wood</small></article>
+      </div>
+    </section>
+
+    <section class="checkpoint-section" id="quantitative-protocol">
+      <div class="section-head compact">
+        <div><div class="eyebrow">Experiment 07 · started 11 Aug 2026, 10:54</div><h2>Quantitative checkpoint protocol</h2></div>
+        <p>Four independent SPF specimens share the same history through 188°C, then terminate at different thermal doses. Results are entered only when measured; no missing interval is interpolated.</p>
+      </div>
+      <div class="checkpoint-baseline">
+        <article><span>Sample 1 · two knots</span><strong>143.22 g · 19.05 mm</strong><small>MC clear 15.0% · knot 17.3% · Δ +2.3 pp</small></article>
+        <article><span>Sample 2 · knot + crack</span><strong>113.29 g · 18.94 mm</strong><small>MC clear 11.8% · knot 15.1% · Δ +3.3 pp</small></article>
+        <article><span>Sample 3 · defect-rich</span><strong>120.74 g · 18.94 mm</strong><small>MC clear 11.6% · knot 15.8% · Δ +4.2 pp</small></article>
+        <article class="control"><span>Sample 4 · clear control</span><strong>104.22 g · 19.97 mm</strong><small>MC 13.2% / 13.4% · positional spread 0.2 pp</small></article>
+      </div>
+      <div class="checkpoint-grid">
+        <article><b>CP0</b><strong>Ambient baseline</strong><span>Samples 1–4</span><small>Mass · thickness · MC · photos</small></article>
+        <article class="active"><b>CP1</b><strong>79.8°C</strong><span>10:54–15:30 · Samples 1–4</span><small>Drying / moisture-removal reference</small></article>
+        <article><b>CP2</b><strong>160°C × 4 h</strong><span>Samples 1–4</span><small>Transition / pre-modification</small></article>
+        <article><b>CP3</b><strong>188°C × 4 h</strong><span>Samples 1–4 · Sample 1 terminal</span><small>Common modification reference</small></article>
+        <article><b>CP4</b><strong>197°C × 2 h</strong><span>Samples 2–4 · Sample 2 terminal</span><small>Intermediate high-temperature dose</small></article>
+        <article><b>CP5</b><strong>210°C × ≥2 h</strong><span>Samples 3–4 · Sample 3 terminal</span><small>High-temperature modification</small></article>
+        <article><b>CP6</b><strong>Optional 210°C extension</strong><span>Sample 4 only</span><small>Clear-control endurance point</small></article>
+      </div>
+      <div class="checkpoint-rules">
+        <div><b>Hold-time rule</b><p>Hold begins when PV reaches and stabilizes at target temperature—not when SV is changed. Ramp and hold are logged separately.</p></div>
+        <div><b>Measured at every CP</b><p>Mass, thickness, clear/knot MC, colour, resin, halo, cracks, side gradient, vacuum, and standardized photos.</p></div>
+        <div><b>Calculation boundary</b><p>CP0 wet-basis mass loss is not chemical mass loss. Durability analysis requires an appropriate dry-reference mass.</p></div>
+        <div><b>MC boundary</b><p>Orion 940 readings are local/apparent MC; knot density, grain, and extractives may affect response. Gravimetric validation remains required.</p></div>
+      </div>
+      <div class="checkpoint-hypotheses">
+        <h3>Hypotheses evaluated by this run</h3>
+        <div>
+          <span><b>H1–H2</b> Knot/clear MC trajectory and Kevin's clear-zone sensor bias</span>
+          <span><b>H3–H5</b> Drying reference, 160°C transition, and 188°C modification</span>
+          <span><b>H6–H7</b> Terminal-temperature mass loss and knot/control shrinkage</span>
+          <span><b>H8–H9</b> Colour versus severity and dry-basis mass-loss target</span>
+          <span><b>Existing findings</b> Slow heating is gentler; one-sided oven darkening is repeatable</span>
+        </div>
       </div>
     </section>
 

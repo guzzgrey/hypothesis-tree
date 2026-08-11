@@ -8,7 +8,7 @@ The visualization includes:
 - an evidence-weighted visual tree where branch thickness represents current support;
 - experimental evidence and confidence status for every hypothesis;
 - temperature, vacuum, moisture-content, and elapsed-time data;
-- six interactive experiment profiles, including the August 11 extended 188°C hold;
+- seven interactive experiment profiles, including the August 11 quantitative CP0–CP6 run;
 - a consolidated H1–H9 status review and controlled K1–K8 validation program;
 - a prioritized validation plan and a consolidated working model.
 
