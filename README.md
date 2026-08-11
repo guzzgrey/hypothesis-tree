@@ -4,7 +4,7 @@ An interactive hypothesis tree exploring bubbling, resin release, localized dark
 
 The visualization includes:
 
-- eight causal branches and seventeen testable hypotheses, including Kevin's sensor/recipe-bias hypothesis;
+- eight causal branches and sixteen testable hypotheses, including Kevin's sensor/recipe-bias hypothesis;
 - an evidence-weighted visual tree where branch thickness represents current support;
 - experimental evidence and confidence status for every hypothesis;
 - temperature, vacuum, moisture-content, and elapsed-time data;
